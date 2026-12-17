@@ -1,12 +1,4 @@
-**This repo is supposed to be used as config by NvChad users!**
-
-- The main nvchad repo (NvChad/NvChad) is used as a plugin by this repo.
-- So you just import its modules , like `require "nvchad.options" , require "nvchad.mappings"`
-- So you can delete the .git from this repo ( when you clone it locally ) or fork it :)
-
-# Credits
-
-1. Lazyvim starter https://github.com/LazyVim/starter as nvchad's starter was inspired by Lazyvim's . It made a lot of things easier!
+** 这是Davis fork 的 NvChad starter 仓库并用于 dotfile。**
 
 # 本机使用说明
 
@@ -25,6 +17,7 @@
 - `Space+fh`：搜索帮助文档
 - `Space+fm`：格式化当前文件
 - `Space+x`: 关闭当前buffer
+- `Ctrl+n/p`: 切换选取结果
 
 ## Telescope
 
