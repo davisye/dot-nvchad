@@ -4,6 +4,23 @@
 
 这份配置基于 NvChad，当前常用的编辑、搜索和语言服务都已经接好。
 
+## 在新机器安装
+
+先安装 Neovim 0.12 或更新的版本，以及 Git、curl、tar、gzip 和 unzip。Mason 的工具清单还用到 Node.js（含 npm）、Python（含 pip）和 Go。Tree-sitter 解析器需要 0.26.1 或更新的 `tree-sitter-cli` 和 C 编译器。Arch Linux 可以运行：
+
+```bash
+sudo pacman -S --needed neovim git curl tar gzip unzip nodejs npm python python-pip go gcc tree-sitter-cli ripgrep fd
+mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}"
+git clone https://github.com/davisye/dot-nvchad.git "${XDG_CONFIG_HOME:-$HOME/.config}/nvim"
+nvim
+```
+
+首次打开时，Lazy 根据 `lazy-lock.json` 安装插件，Mason 补装 [工具清单](lua/configs/tools.lua) 中缺失的包，Tree-sitter 补装 CSS、HTML 和 Python 解析器。等 `:Mason` 里安装完成后，重新打开正在编辑的文件，让语言服务连接。缺失的工具使用 Mason registry 当前提供的版本，已安装的工具会保留。
+
+安装依赖后可以用 `:MasonInstallTools` 重试，只补缺失项。无界面安装可以运行 `nvim --headless '+MasonInstallTools' +qa`。用 `:MasonLog` 查看失败原因，用 `:TSInstall css html python` 补装解析器。
+
+`rustfmt` 随 Rust 工具链安装。Java 语言服务需要单独安装和配置。Noctalia 的配色由启用的 Neovim 模板生成。
+
 ## 常用快捷键
 
 - `Space` 是 `Leader`
